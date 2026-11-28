@@ -1,0 +1,32 @@
+{
+  "seed": 2026,
+  "anonymizer": {
+    "k": 2,
+    "eps_struct": 0.12,
+    "delta_priv": 0.10,
+    "eps_dist": 0.05,
+    "delta_cal_min_s": 86400.0,
+    "delta_cal_max_s": 1209600.0,
+    "length_match": true,
+    "nonlinear_warp": false
+  },
+  "mtl_windows": {
+    "delta_sync": 120.0,
+    "delta_sla": 300.0,
+    "delta_look": 360.0,
+    "delta_cool": 600.0,
+    "delta_mute": 1800.0
+  },
+  "scaffold": {
+    "sharing_regime": "full_sharing",
+    "memory_mode": "vector_rag",
+    "proactivity_level": "balanced",
+    "rag_top_k": 4,
+    "delta_ttl": 420.0
+  },
+  "statistics": {
+    "num_seeds": 3,
+    "bootstrap_resamples": 10000,
+    "alpha": 0.05
+  }
+}

@@ -1,0 +1,4 @@
+# Core ProActTrace library and reproduction pipeline require only Python >= 3.10 standard library.
+# Optional development/testing extras:
+# pytest>=7.4
+# pytest-bdd>=7.0

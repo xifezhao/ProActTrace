@@ -1,0 +1,50 @@
+{
+  "models": [
+    {
+      "model_id": "Prop.-Reason-1",
+      "category": "Prop. Reasoning",
+      "snapshot_id": "prop-reason-1-2026-09",
+      "context_limit_k": 200,
+      "temperature": 0.2,
+      "top_p": 0.95
+    },
+    {
+      "model_id": "Prop.-Chat-1",
+      "category": "Prop. Chat",
+      "snapshot_id": "prop-chat-1-2026-09",
+      "context_limit_k": 128,
+      "temperature": 0.2,
+      "top_p": 0.95
+    },
+    {
+      "model_id": "Open-Reason-1",
+      "category": "Open Reasoning",
+      "snapshot_id": "open-reason-1-sha7a9c2e",
+      "context_limit_k": 128,
+      "temperature": 0.2,
+      "top_p": 0.95
+    },
+    {
+      "model_id": "Open-Chat-1",
+      "category": "Open Chat",
+      "snapshot_id": "open-chat-1-sha4b1d8f",
+      "context_limit_k": 128,
+      "temperature": 0.2,
+      "top_p": 0.95
+    }
+  ],
+  "judges": [
+    {
+      "model_id": "Judge-LLM-1",
+      "category": "Prop. Judge",
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    {
+      "model_id": "Judge-LLM-2",
+      "category": "Open Judge",
+      "temperature": 0.0,
+      "top_p": 1.0
+    }
+  ]
+}

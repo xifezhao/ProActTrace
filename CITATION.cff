@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use ProActTrace in your research, please cite our paper."
+title: "ProActTrace: A Privacy-Preserving, Counterfactual-Branching Benchmark for Proactive Multi-Agent LLM Systems"
+type: software
+version: "1.0.0"
+date-released: "2026-11-28"
+repository-code: "https://github.com/xifezhao/ProActTrace"
+license: MIT
+authors:
+  - name: "ProActTrace Authors"
+keywords:
+  - proactive multi-agent systems
+  - LLM benchmarks
+  - trace anonymization
+  - counterfactual branching sandbox
+  - metric temporal logic
