@@ -1,0 +1,111 @@
+{
+  "config": {
+    "num_traces": 48,
+    "num_trials": 16,
+    "k": 2,
+    "operating_eps": 0.12,
+    "delta_priv": 0.1,
+    "eps_dist": 0.05
+  },
+  "panel_a_linkage": [
+    {
+      "eps": 0.0,
+      "hungarian": 1.0,
+      "map": 1.0
+    },
+    {
+      "eps": 0.03,
+      "hungarian": 1.0,
+      "map": 1.0
+    },
+    {
+      "eps": 0.06,
+      "hungarian": 1.0,
+      "map": 1.0
+    },
+    {
+      "eps": 0.09,
+      "hungarian": 1.0,
+      "map": 1.0
+    },
+    {
+      "eps": 0.12,
+      "hungarian": 1.0,
+      "map": 1.0
+    },
+    {
+      "eps": 0.15,
+      "hungarian": 1.0,
+      "map": 1.0
+    },
+    {
+      "eps": 0.2,
+      "hungarian": 1.0,
+      "map": 1.0
+    }
+  ],
+  "panel_b_predicate": [
+    {
+      "eps": 0.0,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "eps": 0.03,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "eps": 0.06,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "eps": 0.09,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "eps": 0.12,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "eps": 0.15,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "eps": 0.2,
+      "mean": 0.2292,
+      "lo": 0.1875,
+      "hi": 0.2708
+    }
+  ],
+  "panel_c_distributional": {
+    "naive_redaction": {
+      "d_js_mean": 0.0884,
+      "d_js_ci_half": 0.004,
+      "w1_mean": 1.4983,
+      "w1_ci_half": 0.0289
+    },
+    "psi_no_len_match": {
+      "d_js_mean": 0.0756,
+      "d_js_ci_half": 0.0036,
+      "w1_mean": 0.7205,
+      "w1_ci_half": 0.0274
+    },
+    "psi_full": {
+      "d_js_mean": 0.0153,
+      "d_js_ci_half": 0.0021,
+      "w1_mean": 0.0746,
+      "w1_ci_half": 0.0053
+    }
+  }
+}

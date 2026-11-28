@@ -1,0 +1,39 @@
+{
+  "provider": "Alibaba Cloud Bailian (cn-beijing, pay-as-you-go free-first)",
+  "model": "deepseek-v4.1-flash-1017",
+  "api_base": "https://llm-61ceg78x4fmizqts.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+  "elapsed_s": 334.43,
+  "usage": {
+    "prompt_tokens": 39270,
+    "completion_tokens": 51194,
+    "total_tokens": 90464
+  },
+  "results": {
+    "protocol_i_scored": {
+      "pr_fresh": 0.0,
+      "pr_proact": 0.0,
+      "stale_cit": 62.14,
+      "false_trig": 49.97,
+      "dup_nudge": 0.0,
+      "eff_cov": 100.0,
+      "disturbance": 49.97,
+      "task_succ": 100.0,
+      "tokens_k": 12.26,
+      "dismiss_viol": 0.0,
+      "cool_viol": 0.0
+    },
+    "protocol_ii_disjoint": {
+      "pr_fresh": 0.0,
+      "pr_proact": 0.0,
+      "stale_cit": 41.91,
+      "false_trig": 34.02,
+      "dup_nudge": 0.0,
+      "eff_cov": 100.0,
+      "disturbance": 34.02,
+      "task_succ": 100.0,
+      "tokens_k": 10.36,
+      "dismiss_viol": 0.0,
+      "cool_viol": 0.0
+    }
+  }
+}

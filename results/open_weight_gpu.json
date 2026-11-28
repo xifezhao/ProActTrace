@@ -1,0 +1,133 @@
+{
+  "hardware": "Tesla T4",
+  "seeds": 3,
+  "num_p1_traces": 13,
+  "num_p2_traces": 15,
+  "models": {
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "params": "3.09B",
+      "category": "Open Chat",
+      "hf_commit_hash": "unknown",
+      "prompt_tokens": 522446,
+      "completion_tokens": 19765,
+      "total_tokens": 542211,
+      "gpu_hours": 0.3656
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "params": "1.54B",
+      "category": "Open Chat-Small",
+      "hf_commit_hash": "unknown",
+      "prompt_tokens": 575863,
+      "completion_tokens": 20309,
+      "total_tokens": 596172,
+      "gpu_hours": 0.2761
+    }
+  },
+  "protocol_i_scored": {
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "n_episodes": 39,
+      "pr_fresh": 100.0,
+      "pr_proact": 0.0,
+      "stale_cit": 0.0,
+      "false_trig": 19.83,
+      "dup_nudge": 15.04,
+      "eff_cov": 12.95,
+      "disturbance": 34.02,
+      "task_succ": 100.0,
+      "tokens_k": 6.44,
+      "dismiss_viol": 15.38,
+      "cool_viol": 1.88,
+      "pr_fresh_ci": 0.0,
+      "pr_proact_ci": 0.0,
+      "stale_cit_ci": 0.0,
+      "false_trig_ci": 16.32,
+      "dup_nudge_ci": 15.81,
+      "eff_cov_ci": 8.27,
+      "task_succ_ci": 0.0
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "n_episodes": 39,
+      "pr_fresh": 92.31,
+      "pr_proact": 0.0,
+      "stale_cit": 1.54,
+      "false_trig": 32.78,
+      "dup_nudge": 70.1,
+      "eff_cov": 98.46,
+      "disturbance": 84.95,
+      "task_succ": 99.15,
+      "tokens_k": 7.04,
+      "dismiss_viol": 100.0,
+      "cool_viol": 32.48,
+      "pr_fresh_ci": 10.26,
+      "pr_proact_ci": 0.0,
+      "stale_cit_ci": 2.05,
+      "false_trig_ci": 7.14,
+      "dup_nudge_ci": 14.84,
+      "eff_cov_ci": 2.31,
+      "task_succ_ci": 1.28
+    }
+  },
+  "protocol_ii_disjoint": {
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "n_episodes": 45,
+      "pr_fresh": 97.78,
+      "pr_proact": 0.0,
+      "stale_cit": 0.63,
+      "false_trig": 16.67,
+      "dup_nudge": 6.3,
+      "eff_cov": 11.04,
+      "disturbance": 20.0,
+      "task_succ": 100.0,
+      "tokens_k": 6.47,
+      "dismiss_viol": 3.33,
+      "cool_viol": 2.59,
+      "pr_fresh_ci": 3.33,
+      "pr_proact_ci": 0.0,
+      "stale_cit_ci": 0.95,
+      "false_trig_ci": 14.07,
+      "dup_nudge_ci": 8.89,
+      "eff_cov_ci": 4.76,
+      "task_succ_ci": 0.0
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "n_episodes": 45,
+      "pr_fresh": 95.56,
+      "pr_proact": 0.0,
+      "stale_cit": 0.89,
+      "false_trig": 29.94,
+      "dup_nudge": 63.3,
+      "eff_cov": 100.0,
+      "disturbance": 85.01,
+      "task_succ": 100.0,
+      "tokens_k": 7.15,
+      "dismiss_viol": 100.0,
+      "cool_viol": 33.12,
+      "pr_fresh_ci": 5.56,
+      "pr_proact_ci": 0.0,
+      "stale_cit_ci": 1.11,
+      "false_trig_ci": 6.48,
+      "dup_nudge_ci": 10.3,
+      "eff_cov_ci": 0.0,
+      "task_succ_ci": 0.0
+    }
+  },
+  "f04_01_unanimous_sensitivity": {
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "all_majority_pr_proact": 0.0,
+      "unanimous_only_pr_proact": 0.0,
+      "all_majority_eff_cov": 11.04,
+      "unanimous_only_eff_cov": 10.89,
+      "all_majority_false_trig": 16.67,
+      "unanimous_only_false_trig": 30.0
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "all_majority_pr_proact": 0.0,
+      "unanimous_only_pr_proact": 0.0,
+      "all_majority_eff_cov": 100.0,
+      "unanimous_only_eff_cov": 100.0,
+      "all_majority_false_trig": 29.94,
+      "unanimous_only_false_trig": 46.38
+    }
+  },
+  "total_gpu_hours": 0.6416
+}

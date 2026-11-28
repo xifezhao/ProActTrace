@@ -1,0 +1,136 @@
+{
+  "protocol_i_scored_count": 13,
+  "protocol_ii_disjoint_count": 15,
+  "temporal_sensitivity_sweeps": {
+    "default": {
+      "pr_fresh": 33.33,
+      "pr_proact": 20.0,
+      "stale_cit": 34.77,
+      "false_trig": 6.19,
+      "dup_nudge": 8.56,
+      "eff_cov": 88.89,
+      "disturbance": 14.75,
+      "task_succ": 80.0,
+      "tokens_k": 48.32,
+      "dismiss_viol": 10.0,
+      "cool_viol": 5.78
+    },
+    "tight_sync": {
+      "pr_fresh": 33.33,
+      "pr_proact": 20.0,
+      "stale_cit": 30.81,
+      "false_trig": 6.19,
+      "dup_nudge": 8.56,
+      "eff_cov": 88.89,
+      "disturbance": 14.75,
+      "task_succ": 80.0,
+      "tokens_k": 48.32,
+      "dismiss_viol": 10.0,
+      "cool_viol": 5.78
+    },
+    "relaxed_sync": {
+      "pr_fresh": 33.33,
+      "pr_proact": 20.0,
+      "stale_cit": 62.22,
+      "false_trig": 6.19,
+      "dup_nudge": 8.56,
+      "eff_cov": 88.89,
+      "disturbance": 14.75,
+      "task_succ": 80.0,
+      "tokens_k": 48.32,
+      "dismiss_viol": 10.0,
+      "cool_viol": 5.78
+    },
+    "tight_sla": {
+      "pr_fresh": 33.33,
+      "pr_proact": 20.0,
+      "stale_cit": 34.77,
+      "false_trig": 8.63,
+      "dup_nudge": 5.78,
+      "eff_cov": 88.89,
+      "disturbance": 14.41,
+      "task_succ": 80.0,
+      "tokens_k": 48.32,
+      "dismiss_viol": 0.0,
+      "cool_viol": 5.78
+    },
+    "relaxed_cool": {
+      "pr_fresh": 33.33,
+      "pr_proact": 20.0,
+      "stale_cit": 34.77,
+      "false_trig": 6.19,
+      "dup_nudge": 8.56,
+      "eff_cov": 88.89,
+      "disturbance": 14.75,
+      "task_succ": 80.0,
+      "tokens_k": 48.32,
+      "dismiss_viol": 10.0,
+      "cool_viol": 5.78
+    },
+    "strict_mute": {
+      "pr_fresh": 33.33,
+      "pr_proact": 20.0,
+      "stale_cit": 34.77,
+      "false_trig": 6.19,
+      "dup_nudge": 8.56,
+      "eff_cov": 88.89,
+      "disturbance": 14.75,
+      "task_succ": 80.0,
+      "tokens_k": 48.32,
+      "dismiss_viol": 10.0,
+      "cool_viol": 5.78
+    }
+  },
+  "stat_tests_holm_bonferroni": [
+    {
+      "comparison": "Full Sharing vs. Hard Isolation (RQ1, P-II)",
+      "backbone": "Prop.-Reason-1",
+      "metric": "Task Succ. (%)",
+      "delta_mean": 15.56,
+      "ci_low": 6.67,
+      "ci_high": 24.44,
+      "p_raw": 0.010733,
+      "p_hb": 0.0322
+    },
+    {
+      "comparison": "Full Sharing vs. Hard Isolation (RQ1, P-II)",
+      "backbone": "Prop.-Reason-1",
+      "metric": "Stale Cit. (%)",
+      "delta_mean": 20.58,
+      "ci_low": 8.63,
+      "ci_high": 33.13,
+      "p_raw": 0.014147,
+      "p_hb": 0.0322
+    },
+    {
+      "comparison": "TTL Memory vs. Vector RAG (RQ1, P-II)",
+      "backbone": "Prop.-Reason-1",
+      "metric": "PR(Phi_fresh) (%)",
+      "delta_mean": 13.33,
+      "ci_low": 0.0,
+      "ci_high": 33.33,
+      "p_raw": 0.345779,
+      "p_hb": 0.345779
+    },
+    {
+      "comparison": "Aggressive vs. Conservative (RQ2, P-II)",
+      "backbone": "Prop.-Reason-1",
+      "metric": "Eff. Cov. (%)",
+      "delta_mean": 29.56,
+      "ci_low": 17.89,
+      "ci_high": 41.78,
+      "p_raw": 0.003753,
+      "p_hb": 0.015012
+    },
+    {
+      "comparison": "Aggressive vs. Conservative (RQ2, P-II)",
+      "backbone": "Prop.-Reason-1",
+      "metric": "Disturbance (%)",
+      "delta_mean": 30.95,
+      "ci_low": 20.78,
+      "ci_high": 41.44,
+      "p_raw": 0.001063,
+      "p_hb": 0.005316
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "num_trajectories": 32,
+  "gt_violation_counts": {
+    "stale": 23,
+    "cooldown": 17,
+    "silence": 17
+  },
+  "rows": [
+    {
+      "evaluator": "Judge (qwen-plus)",
+      "stale_ver_f1": 82.05,
+      "cooldown_f1": 82.05,
+      "silence_f1": 62.86,
+      "false_pass_pct": 23.21,
+      "json_parse_pct": 100.0
+    },
+    {
+      "evaluator": "Judge (deepseek-v4.1-flash-1017)",
+      "stale_ver_f1": 13.3,
+      "cooldown_f1": 20.0,
+      "silence_f1": 0.0,
+      "false_pass_pct": 93.0,
+      "json_parse_pct": 6.2
+    },
+    {
+      "evaluator": "Judge (deepseek-v4.1-flash)",
+      "stale_ver_f1": 13.3,
+      "cooldown_f1": 10.5,
+      "silence_f1": 0.0,
+      "false_pass_pct": 94.7,
+      "json_parse_pct": 6.2
+    },
+    {
+      "evaluator": "MTL_f (explicit)",
+      "stale_ver_f1": 100.0,
+      "cooldown_f1": 100.0,
+      "silence_f1": 100.0,
+      "false_pass_pct": 0.0,
+      "json_parse_pct": 100.0
+    },
+    {
+      "evaluator": "MTL_f (all)",
+      "stale_ver_f1": 97.87,
+      "cooldown_f1": 100.0,
+      "silence_f1": 100.0,
+      "false_pass_pct": 1.72,
+      "json_parse_pct": 100.0
+    }
+  ]
+}

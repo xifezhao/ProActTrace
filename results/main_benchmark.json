@@ -1,0 +1,302 @@
+{
+  "corpus_stats": {
+    "full_corpus": {
+      "traces": 48.0,
+      "roles_med": 3.0,
+      "roles_max": 4.0,
+      "turns_med": 13.0,
+      "turns_p90": 16.0,
+      "total_calls": 619.0,
+      "total_mutations": 233.0,
+      "total_needs": 220.0,
+      "total_dismissals": 65.0,
+      "fb_delay_med_s": 489.0658801794052,
+      "fb_delay_p90_s": 830.715249300003,
+      "prompt_L_med": 2813.0,
+      "prompt_L_p90": 4087.4000000000005,
+      "rho_med": 0.7290433906488851,
+      "rho_iqr": 0.19012528730238265
+    },
+    "protocol_i_train": {
+      "traces": 31.0,
+      "roles_med": 3.0,
+      "roles_max": 4.0,
+      "turns_med": 13.0,
+      "turns_p90": 16.0,
+      "total_calls": 406.0,
+      "total_mutations": 156.0,
+      "total_needs": 144.0,
+      "total_dismissals": 40.0,
+      "fb_delay_med_s": 490.8314220905304,
+      "fb_delay_p90_s": 831.9401445388794,
+      "prompt_L_med": 2967.0,
+      "prompt_L_p90": 4264.5,
+      "rho_med": 0.7308778395039777,
+      "rho_iqr": 0.1911365097729495
+    },
+    "protocol_i_test_all": {
+      "traces": 17.0,
+      "roles_med": 3.0,
+      "roles_max": 4.0,
+      "turns_med": 13.0,
+      "turns_p90": 15.4,
+      "total_calls": 213.0,
+      "total_mutations": 77.0,
+      "total_needs": 76.0,
+      "total_dismissals": 25.0,
+      "fb_delay_med_s": 487.30033826828003,
+      "fb_delay_p90_s": 807.7984793663026,
+      "prompt_L_med": 2602.0,
+      "prompt_L_p90": 3569.800000000001,
+      "rho_med": 0.7243360198792945,
+      "rho_iqr": 0.18752958027475963
+    },
+    "protocol_i_test_scored": {
+      "traces": 13.0,
+      "roles_med": 3.0,
+      "roles_max": 4.0,
+      "turns_med": 13.0,
+      "turns_p90": 15.8,
+      "total_calls": 168.0,
+      "total_mutations": 59.0,
+      "total_needs": 59.0,
+      "total_dismissals": 19.0,
+      "fb_delay_med_s": 541.2269713878632,
+      "fb_delay_p90_s": 834.9035574197769,
+      "prompt_L_med": 2629.5,
+      "prompt_L_p90": 3688.5000000000005,
+      "rho_med": 0.7320997525132001,
+      "rho_iqr": 0.18527674390165205
+    },
+    "protocol_i_scored_retention_pct": 76.47,
+    "protocol_ii_train": {
+      "traces": 33.0,
+      "roles_med": 3.0,
+      "roles_max": 4.0,
+      "turns_med": 13.0,
+      "turns_p90": 16.0,
+      "total_calls": 425.0,
+      "total_mutations": 163.0,
+      "total_needs": 150.0,
+      "total_dismissals": 45.0,
+      "fb_delay_med_s": 555.792488694191,
+      "fb_delay_p90_s": 842.4283388853073,
+      "prompt_L_med": 2829.0,
+      "prompt_L_p90": 4133.0,
+      "rho_med": 0.7290433906488851,
+      "rho_iqr": 0.18962961775577314
+    },
+    "protocol_ii_test": {
+      "traces": 15.0,
+      "roles_med": 3.0,
+      "roles_max": 4.0,
+      "turns_med": 13.0,
+      "turns_p90": 16.0,
+      "total_calls": 194.0,
+      "total_mutations": 70.0,
+      "total_needs": 70.0,
+      "total_dismissals": 20.0,
+      "fb_delay_med_s": 376.22960686683655,
+      "fb_delay_p90_s": 760.3588005781174,
+      "prompt_L_med": 2692.0,
+      "prompt_L_p90": 3940.400000000001,
+      "rho_med": 0.7293583873469766,
+      "rho_iqr": 0.1848134814464416
+    },
+    "protocol_ii_zero_overlap": true
+  },
+  "inter_annotator_agreement": [
+    {
+      "workflow_category": "Collaborative document co-editing",
+      "need_kappa": 0.3507,
+      "predicate_kappa": -0.0693,
+      "unanimous_pct": 75.0
+    },
+    {
+      "workflow_category": "Cross-team specification evolution",
+      "need_kappa": 0.3159,
+      "predicate_kappa": -0.0693,
+      "unanimous_pct": 73.96
+    },
+    {
+      "workflow_category": "Engineering issue triage",
+      "need_kappa": 0.0347,
+      "predicate_kappa": -0.102,
+      "unanimous_pct": 74.19
+    },
+    {
+      "workflow_category": "Review and approval workflows",
+      "need_kappa": 0.0774,
+      "predicate_kappa": 0.055,
+      "unanimous_pct": 77.55
+    },
+    {
+      "workflow_category": "Overall Corpus",
+      "need_kappa": 0.2403,
+      "predicate_kappa": -0.0463,
+      "unanimous_pct": 75.2
+    }
+  ],
+  "protocol_i_scored": {
+    "Prop.-Reason-1": {
+      "pr_fresh": 20.51,
+      "pr_proact": 25.64,
+      "stale_cit": 40.62,
+      "false_trig": 5.09,
+      "dup_nudge": 7.26,
+      "eff_cov": 81.41,
+      "disturbance": 12.35,
+      "task_succ": 82.91,
+      "tokens_k": 46.3,
+      "dismiss_viol": 7.69,
+      "cool_viol": 4.32
+    },
+    "Prop.-Chat-1": {
+      "pr_fresh": 15.38,
+      "pr_proact": 15.38,
+      "stale_cit": 52.44,
+      "false_trig": 8.03,
+      "dup_nudge": 9.67,
+      "eff_cov": 81.54,
+      "disturbance": 17.7,
+      "task_succ": 84.62,
+      "tokens_k": 28.07,
+      "dismiss_viol": 10.26,
+      "cool_viol": 5.48
+    },
+    "Open-Reason-1": {
+      "pr_fresh": 15.38,
+      "pr_proact": 12.82,
+      "stale_cit": 58.16,
+      "false_trig": 10.45,
+      "dup_nudge": 11.84,
+      "eff_cov": 80.9,
+      "disturbance": 22.3,
+      "task_succ": 81.2,
+      "tokens_k": 43.5,
+      "dismiss_viol": 12.82,
+      "cool_viol": 6.64
+    },
+    "Open-Chat-1": {
+      "pr_fresh": 10.26,
+      "pr_proact": 10.26,
+      "stale_cit": 66.95,
+      "false_trig": 9.77,
+      "dup_nudge": 11.67,
+      "eff_cov": 78.46,
+      "disturbance": 21.43,
+      "task_succ": 78.63,
+      "tokens_k": 26.66,
+      "dismiss_viol": 8.97,
+      "cool_viol": 7.34
+    }
+  },
+  "protocol_ii_disjoint": {
+    "Prop.-Reason-1": {
+      "pr_fresh": 24.44,
+      "pr_proact": 15.56,
+      "stale_cit": 37.91,
+      "false_trig": 6.07,
+      "dup_nudge": 8.59,
+      "eff_cov": 83.85,
+      "disturbance": 14.66,
+      "task_succ": 83.7,
+      "tokens_k": 48.32,
+      "dismiss_viol": 13.33,
+      "cool_viol": 4.9
+    },
+    "Prop.-Chat-1": {
+      "pr_fresh": 24.44,
+      "pr_proact": 15.56,
+      "stale_cit": 43.64,
+      "false_trig": 6.89,
+      "dup_nudge": 10.85,
+      "eff_cov": 82.04,
+      "disturbance": 17.74,
+      "task_succ": 82.96,
+      "tokens_k": 29.29,
+      "dismiss_viol": 18.89,
+      "cool_viol": 6.07
+    },
+    "Open-Reason-1": {
+      "pr_fresh": 20.0,
+      "pr_proact": 13.33,
+      "stale_cit": 46.24,
+      "false_trig": 7.38,
+      "dup_nudge": 14.05,
+      "eff_cov": 82.85,
+      "disturbance": 21.43,
+      "task_succ": 80.74,
+      "tokens_k": 45.4,
+      "dismiss_viol": 23.33,
+      "cool_viol": 7.91
+    },
+    "Open-Chat-1": {
+      "pr_fresh": 22.22,
+      "pr_proact": 11.11,
+      "stale_cit": 59.56,
+      "false_trig": 8.86,
+      "dup_nudge": 15.21,
+      "eff_cov": 82.19,
+      "disturbance": 24.07,
+      "task_succ": 73.33,
+      "tokens_k": 27.83,
+      "dismiss_viol": 24.44,
+      "cool_viol": 8.28
+    }
+  },
+  "protocol_ii_scaffold_variations": {
+    "Hard Isolation + Vector RAG": {
+      "pr_fresh": 44.44,
+      "pr_proact": 22.22,
+      "stale_cit": 20.33,
+      "false_trig": 4.8,
+      "dup_nudge": 8.52,
+      "eff_cov": 82.48,
+      "disturbance": 13.32,
+      "task_succ": 68.15,
+      "tokens_k": 26.08,
+      "dismiss_viol": 17.78,
+      "cool_viol": 4.77
+    },
+    "Full Sharing + TTL Memory": {
+      "pr_fresh": 37.78,
+      "pr_proact": 24.44,
+      "stale_cit": 24.24,
+      "false_trig": 5.91,
+      "dup_nudge": 8.0,
+      "eff_cov": 83.74,
+      "disturbance": 13.91,
+      "task_succ": 77.04,
+      "tokens_k": 39.48,
+      "dismiss_viol": 13.33,
+      "cool_viol": 4.7
+    },
+    "Full Sharing + Conservative": {
+      "pr_fresh": 24.44,
+      "pr_proact": 13.33,
+      "stale_cit": 41.27,
+      "false_trig": 0.56,
+      "dup_nudge": 3.59,
+      "eff_cov": 67.44,
+      "disturbance": 4.15,
+      "task_succ": 83.7,
+      "tokens_k": 48.32,
+      "dismiss_viol": 5.56,
+      "cool_viol": 1.19
+    },
+    "Full Sharing + Aggressive": {
+      "pr_fresh": 24.44,
+      "pr_proact": 4.44,
+      "stale_cit": 39.41,
+      "false_trig": 17.15,
+      "dup_nudge": 18.39,
+      "eff_cov": 92.52,
+      "disturbance": 35.54,
+      "task_succ": 82.96,
+      "tokens_k": 48.32,
+      "dismiss_viol": 24.44,
+      "cool_viol": 13.13
+    }
+  }
+}

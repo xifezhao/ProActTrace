@@ -13,7 +13,8 @@ This datasheet accompanies the **ProActTrace** benchmark and software artifact (
   2. Engineering issue triage
   3. Collaborative document co-editing
   4. Review and approval workflows
-- **Privacy Guarantee Scope:** Contains no raw PII. Released traces pass empirical linkage-risk auditing ($\mathrm{Risk}_{\text{link}} \le \delta_{\text{priv}}$) against the modeled structural--temporal adversary class $\mathcal{B}_{\text{adv}}$ (Local MAP + Global Hungarian). Note that this is an explicit non-DP, adversary-scoped audit (Section 3.2 & Limitations).
+- **Privacy Guarantee Scope:** Contains no raw PII. The full-corpus anonymization release gate targets $\mathrm{Risk}_{\text{link}} \le \delta_{\text{priv}} = 0.10$ against the modeled structural--temporal adversary class $\mathcal{B}_{\text{adv}}$ (Local MAP + Global Hungarian). Note that this is an explicit non-DP, adversary-scoped audit (Section 3.2 & Limitations). **Synthetic micro-trace caveat:** in the standalone offline synthetic sweep (`experiments/run_privacy_audit.py` $\to$ `results/privacy_audit.json`), small 3--4 role synthetic episodes remain structurally identifiable under $k=2$ (`hungarian = 1.0`, `map = 1.0` across $\epsilon_{\text{struct}} \in [0, 0.20]$) because tiny 3--4 node role graphs have limited degree-equivalence classes.
+- **RQ4 Judge Audit Scope:** Live cross-family LLM-as-a-Judge results (`qwen-plus`, `deepseek-v4.1-flash-1017`, `deepseek-v4.1-flash`) are recorded in `results/rq4_cross_family_live.json` via `experiments/run_rq4_cross_family.py`; the offline script `experiments/run_rq4_judge_audit.py` (`results/rq4_judge_audit.json`) provides calibrated simulated baselines (`Simulated-Judge-A/B (calibrated)`).
 
 ## 3. Collection & Preprocessing
 - **Sanitization Pipeline ($\Psi$):**

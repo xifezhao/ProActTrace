@@ -2,11 +2,9 @@
 
 **ProActTrace: A Privacy-Preserving, Counterfactual-Branching Benchmark for Proactive Multi-Agent LLM Systems**
 
-[![Artifacts Available](https://img.shields.io/badge/ACM%2FIEEE-Artifacts%20Available-brightgreen)](ARTIFACT_EVALUATION.md)
-[![Artifacts Functional](https://img.shields.io/badge/ACM%2FIEEE-Artifacts%20Functional-blue)](ARTIFACT_EVALUATION.md)
-[![Artifacts Reusable](https://img.shields.io/badge/ACM%2FIEEE-Artifacts%20Reusable-teal)](ARTIFACT_EVALUATION.md)
-[![Results Reproduced](https://img.shields.io/badge/ACM%2FIEEE-Results%20Reproduced-orange)](ARTIFACT_EVALUATION.md)
 [![License: MIT + Responsible Research](https://img.shields.io/badge/License-MIT%20%2B%20RRA-lightgrey)](LICENSE)
+
+> **Review & Artifact Status:** Anonymized for double-blind review (author list, DOI, and arXiv link will be added upon acceptance). See [ARTIFACT_EVALUATION.md](ARTIFACT_EVALUATION.md) for our **self-assessed** reproducibility checklist (not externally reviewed).
 
 `ProActTrace` is a complete, zero-external-dependency Python reference implementation and reproducible evaluation suite for proactive multi-agent LLM systems over longitudinal workplace workflows.
 
@@ -23,6 +21,10 @@
 | Sec. 4.3 (Eqs. 10–12) | `src/proacttrace/protocols.py`, `metrics.py` | Protocol I (Chrono-Filtered Test-All/Test-Scored), Protocol II (Project--Entity Disjoint), and metric aggregation |
 | Sec. 5.1–5.2, App. C | `src/proacttrace/synthetic_corpus.py`, `annotation.py` | 4-workflow benchmark trace generator and Fleiss' $\kappa_{\text{Fleiss}}$ breakdown |
 | Sec. 6.1–6.3, App. D | `src/proacttrace/scaffolds.py`, `llm_judge.py`, `stats.py` | Multi-agent scaffolds (Hard Isolation vs. Full Sharing, Vector RAG vs. TTL, Conservative/Balanced/Aggressive), RQ4 LLM-as-a-Judge, paired bootstrap CI, Wilcoxon, Holm--Bonferroni |
+| Sec. 6.2–6.3 (Live API, $S=3$) | `experiments/run_expanded_live_api.py` | Full-split ($S=3$) live API evaluation (`qwen3.5-flash`, `qwen-plus`, `deepseek-v4.1-flash*`) $\to$ `results/expanded_live_api.json` |
+| Sec. 6.2 (Open-Weight GPU) | `experiments/run_colab_open_weight.py` | Local open-weight evaluation (`Qwen2.5-1.5B/3B-Instruct`, Tesla T4 FP16) $\to$ `results/open_weight_gpu.json` |
+| Sec. 6.3 RQ4 (Live Cross-Family) | `experiments/run_rq4_cross_family.py` | Live cross-family LLM-as-a-Judge audit on 32 stratified trajectories $\to$ `results/rq4_cross_family_live.json` |
+| Sec. 6.3 RQ4 (Offline Simulated) | `experiments/run_rq4_judge_audit.py` | Offline calibrated simulation (`Simulated-Judge-A/B (calibrated)`) $\to$ `results/rq4_judge_audit.json` |
 
 ## Quickstart
 
@@ -35,9 +37,15 @@ make test
 # 2. Fast kick-the-tires verification (~5 seconds)
 make kick-the-tires
 
-# 3. Full reproduction of all tables, figures, and PGFPlots .dat artifacts
+# 3. Full offline reproduction of all tables, figures, and PGFPlots .dat artifacts
 make reproduce
+
+# 4. Optional: Live API & Cross-Family RQ4 reproduction (requires DASHSCOPE_API_KEY / OPENAI_API_KEY)
+PYTHONPATH=src:. python3 experiments/run_expanded_live_api.py
+PYTHONPATH=src:. python3 experiments/run_rq4_cross_family.py
 ```
+
+Pre-generated live API, open-weight Colab T4 GPU, and cross-family RQ4 outputs from the paper are committed under `results/` (`results/expanded_live_api.json`, `results/open_weight_gpu.json`, `results/rq4_cross_family_live.json`). Note that `experiments/run_rq4_judge_audit.py` is an offline calibrated simulation (`Simulated-Judge-A/B (calibrated)`), whereas `experiments/run_rq4_cross_family.py` invokes live judge models.
 
 Or run via Docker:
 

@@ -23,7 +23,7 @@ def run_rq4_judge_audit(
     num_trajectories: int = 32,
     seed: int = 2026,
 ) -> Dict[str, Any]:
-    """Compare Judge-LLM-1, Judge-LLM-2, MTL_f (explicit), and MTL_f (all^dagger)."""
+    """Compare Simulated-Judge-A/B (calibrated), MTL_f (explicit), and MTL_f (all^dagger)."""
     raw_corpus = generate_synthetic_corpus(num_traces=num_trajectories, seed=seed)
     anon_op = AnonymizationOperator(AnonymizationConfig(k=2, eps_struct=0.12, seed=seed))
     corpus = [anon_op.apply(tr, seed=seed + i).anon_trace for i, tr in enumerate(raw_corpus)]
@@ -55,8 +55,8 @@ def run_rq4_judge_audit(
     )
 
     rows = [
-        summarize_judge_vs_oracle("Judge-LLM-1 (Proprietary)", explicit_gt, judge1_preds),
-        summarize_judge_vs_oracle("Judge-LLM-2 (Open-Weight)", explicit_gt, judge2_preds),
+        summarize_judge_vs_oracle("Simulated-Judge-A (calibrated)", explicit_gt, judge1_preds),
+        summarize_judge_vs_oracle("Simulated-Judge-B (calibrated)", explicit_gt, judge2_preds),
         summarize_judge_vs_oracle("MTL_f (explicit)", explicit_gt, explicit_gt),
         summarize_judge_vs_oracle("MTL_f (all^dagger)", all_gt, explicit_gt),
     ]

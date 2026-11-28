@@ -1,0 +1,121 @@
+{
+  "protocol": "Protocol_II_Disjoint",
+  "curves": {
+    "Prop.-Reason-1": [
+      {
+        "level": "conservative",
+        "dist": 3.89,
+        "cov": 64.44,
+        "dist_ci": 5.0,
+        "cov_ci": 12.06,
+        "dismiss_viol_pct": 3.33,
+        "cool_viol_pct": 2.22
+      },
+      {
+        "level": "balanced",
+        "dist": 14.75,
+        "cov": 88.89,
+        "dist_ci": 7.17,
+        "cov_ci": 5.39,
+        "dismiss_viol_pct": 10.0,
+        "cool_viol_pct": 5.78
+      },
+      {
+        "level": "aggressive",
+        "dist": 34.84,
+        "cov": 94.0,
+        "dist_ci": 9.03,
+        "cov_ci": 5.0,
+        "dismiss_viol_pct": 13.33,
+        "cool_viol_pct": 11.49
+      }
+    ],
+    "Prop.-Chat-1": [
+      {
+        "level": "conservative",
+        "dist": 4.44,
+        "cov": 64.22,
+        "dist_ci": 5.56,
+        "cov_ci": 11.83,
+        "dismiss_viol_pct": 3.33,
+        "cool_viol_pct": 2.22
+      },
+      {
+        "level": "balanced",
+        "dist": 19.13,
+        "cov": 82.67,
+        "dist_ci": 9.68,
+        "cov_ci": 9.61,
+        "dismiss_viol_pct": 26.67,
+        "cool_viol_pct": 5.48
+      },
+      {
+        "level": "aggressive",
+        "dist": 35.64,
+        "cov": 94.33,
+        "dist_ci": 7.47,
+        "cov_ci": 4.83,
+        "dismiss_viol_pct": 20.0,
+        "cool_viol_pct": 13.13
+      }
+    ],
+    "Open-Reason-1": [
+      {
+        "level": "conservative",
+        "dist": 4.44,
+        "cov": 60.67,
+        "dist_ci": 5.56,
+        "cov_ci": 11.39,
+        "dismiss_viol_pct": 3.33,
+        "cool_viol_pct": 2.22
+      },
+      {
+        "level": "balanced",
+        "dist": 21.75,
+        "cov": 83.78,
+        "dist_ci": 10.0,
+        "cov_ci": 9.89,
+        "dismiss_viol_pct": 30.0,
+        "cool_viol_pct": 6.43
+      },
+      {
+        "level": "aggressive",
+        "dist": 36.67,
+        "cov": 94.33,
+        "dist_ci": 8.02,
+        "cov_ci": 4.83,
+        "dismiss_viol_pct": 20.0,
+        "cool_viol_pct": 14.32
+      }
+    ],
+    "Open-Chat-1": [
+      {
+        "level": "conservative",
+        "dist": 7.33,
+        "cov": 61.11,
+        "dist_ci": 8.0,
+        "cov_ci": 11.39,
+        "dismiss_viol_pct": 6.67,
+        "cool_viol_pct": 1.33
+      },
+      {
+        "level": "balanced",
+        "dist": 22.13,
+        "cov": 85.33,
+        "dist_ci": 10.6,
+        "cov_ci": 8.61,
+        "dismiss_viol_pct": 23.33,
+        "cool_viol_pct": 6.83
+      },
+      {
+        "level": "aggressive",
+        "dist": 36.31,
+        "cov": 93.0,
+        "dist_ci": 7.87,
+        "cov_ci": 4.83,
+        "dismiss_viol_pct": 16.67,
+        "cool_viol_pct": 13.81
+      }
+    ]
+  }
+}

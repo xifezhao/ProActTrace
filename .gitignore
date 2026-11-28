@@ -9,7 +9,9 @@ dist/
 .venv/
 .venv-colab/
 venv/
-results/
-colab_results/
+results/*
+!results/*.json
+colab_results/*
+!results/*.json
 colab_results.tar.gz
 .DS_Store

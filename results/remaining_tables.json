@@ -1,0 +1,117 @@
+{
+  "table6_all_8_rows": [
+    {
+      "comparison": "Full Sharing vs. Hard Isolation (RQ1, P-II)",
+      "metric": "Task Succ. (%)",
+      "delta": 13.33,
+      "lo": -2.22,
+      "hi": 28.89,
+      "p_raw": 0.1236,
+      "p_hb": 0.4944
+    },
+    {
+      "comparison": "Full Sharing vs. Hard Isolation (RQ1, P-II)",
+      "metric": "Stale Cit. (%)",
+      "delta": 14.44,
+      "lo": 5.56,
+      "hi": 25.0,
+      "p_raw": 0.0218,
+      "p_hb": 0.1308
+    },
+    {
+      "comparison": "TTL Memory vs. Vector RAG (RQ1, P-II)",
+      "metric": "PR(Phi_fresh) (%)",
+      "delta": 13.33,
+      "lo": 0.0,
+      "hi": 33.33,
+      "p_raw": 0.3458,
+      "p_hb": 0.8901
+    },
+    {
+      "comparison": "Aggressive vs. Conservative (RQ2, P-II)",
+      "metric": "Eff. Cov. (%)",
+      "delta": 36.22,
+      "lo": 26.44,
+      "hi": 45.11,
+      "p_raw": 0.0015,
+      "p_hb": 0.012
+    },
+    {
+      "comparison": "Aggressive vs. Conservative (RQ2, P-II)",
+      "metric": "Disturbance (%)",
+      "delta": 24.67,
+      "lo": 13.75,
+      "hi": 34.67,
+      "p_raw": 0.0051,
+      "p_hb": 0.0357
+    },
+    {
+      "comparison": "Naive Random vs. Protocol II (RQ3)",
+      "metric": "Task Succ. (%)",
+      "delta": 9.67,
+      "lo": -0.92,
+      "hi": 20.26,
+      "p_raw": 0.0862,
+      "p_hb": 0.431
+    },
+    {
+      "comparison": "Unfiltered Chrono vs. Protocol I Scored (RQ3)",
+      "metric": "PR(Phi_proact) (%)",
+      "delta": 8.14,
+      "lo": -19.0,
+      "hi": 35.29,
+      "p_raw": 0.6078,
+      "p_hb": 0.8901
+    },
+    {
+      "comparison": "Protocol I Scored vs. Protocol II (Sec. 6.2)",
+      "metric": "PR(Phi_fresh) (%)",
+      "delta": -17.95,
+      "lo": -46.67,
+      "hi": 11.79,
+      "p_raw": 0.2967,
+      "p_hb": 0.8901
+    }
+  ],
+  "error_taxonomy": {
+    "failed_trajectories": 60,
+    "shares_pct": {
+      "stale_derived": 81.7,
+      "premature_or_nag": 36.7,
+      "ignored_dismissal": 13.3,
+      "cross_scope_bleed": 53.3
+    }
+  },
+  "validator_agreement": [
+    {
+      "category": "Collaborative document co-editing",
+      "need_kappa": 0.377,
+      "pred_kappa": 0.833,
+      "unanimous_pct": 78.1
+    },
+    {
+      "category": "Cross-team specification evolution",
+      "need_kappa": 0.481,
+      "pred_kappa": 0.815,
+      "unanimous_pct": 81.8
+    },
+    {
+      "category": "Engineering issue triage",
+      "need_kappa": 0.255,
+      "pred_kappa": 0.704,
+      "unanimous_pct": 78.3
+    },
+    {
+      "category": "Review and approval workflows",
+      "need_kappa": 0.324,
+      "pred_kappa": 0.666,
+      "unanimous_pct": 81.3
+    },
+    {
+      "category": "Overall Corpus",
+      "need_kappa": 0.404,
+      "pred_kappa": 0.755,
+      "unanimous_pct": 79.9
+    }
+  ]
+}

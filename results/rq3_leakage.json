@@ -1,0 +1,49 @@
+{
+  "model": "Prop.-Reason-1",
+  "regimes": [
+    {
+      "idx": 1,
+      "regime": "Naive Random",
+      "num_test_traces": 17,
+      "succ": 92.16,
+      "succ_ci": 6.86,
+      "fresh": 29.41,
+      "fresh_ci": 20.59,
+      "proact": 52.94,
+      "proact_ci": 23.53
+    },
+    {
+      "idx": 2,
+      "regime": "Unfiltered Chrono",
+      "num_test_traces": 17,
+      "succ": 86.27,
+      "succ_ci": 9.8,
+      "fresh": 29.41,
+      "fresh_ci": 20.59,
+      "proact": 41.18,
+      "proact_ci": 23.53
+    },
+    {
+      "idx": 3,
+      "regime": "Protocol I (Scored)",
+      "num_test_traces": 13,
+      "succ": 87.18,
+      "succ_ci": 11.54,
+      "fresh": 23.08,
+      "fresh_ci": 23.08,
+      "proact": 30.77,
+      "proact_ci": 23.08
+    },
+    {
+      "idx": 4,
+      "regime": "Protocol II (Disjoint)",
+      "num_test_traces": 15,
+      "succ": 80.0,
+      "succ_ci": 10.0,
+      "fresh": 33.33,
+      "fresh_ci": 23.33,
+      "proact": 20.0,
+      "proact_ci": 20.0
+    }
+  ]
+}

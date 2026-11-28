@@ -1,6 +1,6 @@
-# Artifact Evaluation Appendix (IEEE / ACM 4-Badge Standard)
+# Artifact Evaluation Appendix (Self-Assessed Checklist)
 
-This document provides structured verification steps for Artifact Evaluation Committees assessing **ProActTrace** against all four IEEE/ACM artifact badges:
+This document provides **self-assessed** verification steps (not externally reviewed) for Artifact Evaluation Committees assessing **ProActTrace** against standard artifact criteria:
 1. **Artifacts Available**
 2. **Artifacts Evaluated — Functional**
 3. **Artifacts Evaluated — Reusable**
@@ -47,18 +47,34 @@ Runs the full multi-seed evaluation and exports all tables and figure data files
 make reproduce
 ```
 
+### Step D: Live API, Open-Weight GPU & Cross-Family RQ4 Reproduction (Optional)
+Committed outputs from the paper's live API, Colab T4 open-weight GPU, and cross-family RQ4 runs are included in `results/`. To re-run live endpoints (requires `DASHSCOPE_API_KEY` or `OPENAI_API_KEY`):
+
+```bash
+PYTHONPATH=src:. python3 experiments/run_expanded_live_api.py
+PYTHONPATH=src:. python3 experiments/run_rq4_cross_family.py
+```
+
+For open-weight GPU evaluation (`Qwen/Qwen2.5-1.5B-Instruct`, `Qwen/Qwen2.5-3B-Instruct`, requires `torch` + `transformers` + CUDA):
+```bash
+PYTHONPATH=src:. python3 experiments/run_colab_open_weight.py
+```
+
 ## 4. Mapping of Paper Claims, Figures, and Tables to Generated Artifacts
 
 | Paper Item | Script | Generated Output |
 |---|---|---|
-| Table 1 (`tab:corpus-stats`) & App. C.2 (`tab:kappa-breakdown`) | `experiments/run_benchmark.py` | `results/main_benchmark.json` |
+| Table 2 (`tab:corpus-stats`) & App. C.2 (`tab:kappa-breakdown`) | `experiments/run_benchmark.py` | `results/main_benchmark.json` |
 | Figure 2 (`fig:audit`) — Privacy--Utility Audit | `experiments/run_privacy_audit.py` | `results/privacy_audit.json`, `results/latex/fig2a_linkage.dat`, `results/latex/fig2b_predicate.dat` |
-| Table 2 (`tab:main-results`) — Main Benchmark | `experiments/run_benchmark.py` | `results/main_benchmark.json` |
+| Table 3 (`tab:main-results`) — Main Benchmark (Offline) | `experiments/run_benchmark.py` | `results/main_benchmark.json` |
+| Table 3 (`tab:main-results`) — Live API ($S=3$) | `experiments/run_expanded_live_api.py` | `results/expanded_live_api.json` |
+| Table 3 (`tab:main-results`) — Open-Weight GPU ($S=3$) | `experiments/run_colab_open_weight.py` | `results/open_weight_gpu.json` |
 | Sec. 6.3 RQ1 — Staleness vs. Context-Sharing Paradox | `experiments/run_rq1_staleness.py` | `results/rq1_staleness.json` |
 | Figure 3 (`fig:proactivity-frontier`) — RQ2 Pareto Frontier | `experiments/run_rq2_frontier.py` | `results/rq2_frontier.json`, `results/latex/fig3_*.dat` |
 | Figure 4 (`fig:leakage-audit`) — RQ3 Leakage Inflation | `experiments/run_rq3_leakage.py` | `results/rq3_leakage.json`, `results/latex/fig4_leakage.dat` |
-| Table 3 (`tab:oracle-vs-judge`) — RQ4 Oracle vs. Judge | `experiments/run_rq4_judge_audit.py` | `results/rq4_judge_audit.json` |
-| Table 6 (`tab:stat-tests`) & Sensitivity Sweeps | `experiments/run_sensitivity.py` | `results/sensitivity_and_stats.json` |
+| Table 4 (`tab:oracle-vs-judge`) — RQ4 Live Cross-Family Judge | `experiments/run_rq4_cross_family.py` | `results/rq4_cross_family_live.json` |
+| Sec. 6.3 RQ4 (Offline Simulated Reference) | `experiments/run_rq4_judge_audit.py` | `results/rq4_judge_audit.json` |
+| Table 11 (`tab:stat-tests`) & Sensitivity Sweeps | `experiments/run_sensitivity.py` | `results/sensitivity_and_stats.json` |
 
 ## 5. Reusability & Extensibility
 

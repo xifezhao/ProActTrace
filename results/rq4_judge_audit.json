@@ -1,0 +1,33 @@
+{
+  "num_trajectories": 32,
+  "rows": [
+    {
+      "evaluator": "Simulated-Judge-A (calibrated)",
+      "stale_ver_f1": 89.29,
+      "cooldown_f1": 77.78,
+      "silence_f1": 82.35,
+      "false_pass_pct": 22.0
+    },
+    {
+      "evaluator": "Simulated-Judge-B (calibrated)",
+      "stale_ver_f1": 76.0,
+      "cooldown_f1": 75.0,
+      "silence_f1": 66.67,
+      "false_pass_pct": 38.0
+    },
+    {
+      "evaluator": "MTL_f (explicit)",
+      "stale_ver_f1": 100.0,
+      "cooldown_f1": 100.0,
+      "silence_f1": 100.0,
+      "false_pass_pct": 0.0
+    },
+    {
+      "evaluator": "MTL_f (all^dagger)",
+      "stale_ver_f1": 100.0,
+      "cooldown_f1": 100.0,
+      "silence_f1": 100.0,
+      "false_pass_pct": 0.0
+    }
+  ]
+}
