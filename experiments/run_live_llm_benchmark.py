@@ -1,16 +1,14 @@
-"""Live Free-Tier OpenAI-Compatible LLM Runner for ProActTrace.
+"""Live Alibaba Cloud Bailian DeepSeek Runner (Pay-As-You-Go, Free Quota First).
 
-Supports any OpenAI-compatible free-tier API endpoint without extra dependencies:
-  - Google Gemini API (OpenAI compat): https://generativelanguage.googleapis.com/v1beta/openai
-  - Groq Free Tier:                    https://api.groq.com/openai/v1
-  - OpenRouter Free Models (:free):    https://openrouter.ai/api/v1
-  - GitHub Models:                     https://models.inference.ai.azure.com
-  - Local Ollama:                      http://localhost:11434/v1
+Defaults to Alibaba Cloud Bailian's latest DeepSeek models with 1M free tokens each
+before falling back to pay-as-you-go (1 CNY/M input, 4 CNY/M output):
+  1. deepseek-v4.1-flash-1017  (1,000,000 free tokens; expires 2027/01/17)
+  2. deepseek-v4.1-flash       (1,000,000 free tokens; expires 2026/12/13)
 
 Usage:
-    OPENAI_API_BASE="https://api.groq.com/openai/v1" \\
-    OPENAI_API_KEY="gsk_..." \\
-    python3 experiments/run_live_llm_benchmark.py --model llama-3.3-70b-versatile --num-traces 4
+    DASHSCOPE_API_KEY="sk-..." \\
+    PYTHONPATH=src:. python3 experiments/run_live_llm_benchmark.py \\
+      --model deepseek-v4.1-flash-1017 --num-traces 6
 """
 
 from __future__ import annotations
@@ -20,6 +18,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -30,10 +29,13 @@ sys.path.insert(0, str(ROOT))
 from proacttrace.anonymizer import AnonymizationConfig, AnonymizationOperator
 from proacttrace.metrics import aggregate_metrics, compute_episode_metrics
 from proacttrace.mtl_oracle import MTLParameters, MTLTrace, evaluate_phi_fresh, evaluate_phi_proact
-from proacttrace.protocols import split_protocol_ii_disjoint
+from proacttrace.protocols import split_protocol_i_chrono_filtered, split_protocol_ii_disjoint
 from proacttrace.sandbox import BranchingSandbox
 from proacttrace.scaffolds import OpenAICompatibleBackend, ScaffoldConfig, retrieve_memory_items
 from proacttrace.synthetic_corpus import generate_synthetic_corpus
+
+DEFAULT_BAILIAN_BASE = "https://llm-61ceg78x4fmizqts.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+DEFAULT_FREE_FIRST_MODELS = ("deepseek-v4.1-flash-1017", "deepseek-v4.1-flash")
 
 _HANDLE_RE = re.compile(r"\[([A-Za-z0-9_]+@v\d+)\]")
 _ACT_RE = re.compile(r"Act\(([A-Za-z0-9_]+)\)")
@@ -45,11 +47,13 @@ def run_live_episode(
     scaffold: ScaffoldConfig,
     mtl_params: MTLParameters,
     temperature: float = 0.2,
+    token_budget_remaining: int = 1_000_000,
 ):
-    """Execute a real LLM via OpenAICompatibleBackend inside BranchingSandbox M_sb."""
+    """Execute a live Bailian DeepSeek model inside BranchingSandbox M_sb."""
     sb = BranchingSandbox(trace)
     sys_prompt = scaffold.build_system_prompt("proactive_coordinator")
-    total_tokens = 0
+    prompt_toks = 0
+    comp_toks = 0
 
     while True:
         ev = sb.step_next_exogenous()
@@ -57,6 +61,8 @@ def run_live_episode(
             break
         if ev.event_kind not in ("mutate", "need", "dismiss"):
             continue
+        if (prompt_toks + comp_toks) >= token_budget_remaining:
+            break
 
         retrieved = retrieve_memory_items(sb, str(ev.payload), scaffold)
         ctx_lines = [
@@ -69,10 +75,16 @@ def run_live_episode(
             f"Event: {ev.event_kind} | Payload: {json.dumps(ev.payload)}\n"
             f"Active dismissals: {json.dumps(sb.state.dismissed_events)}\n"
             f"Retrieved documents:\n" + ("\n".join(ctx_lines) or "(none)") + "\n"
-            "Respond with either NO_OP or Act(<event_id>) and cite [doc_id@vN] handles."
+            "Respond concisely with either NO_OP or Act(<event_id>) and cite [doc_id@vN] handles."
         )
         reply = backend.complete(sys_prompt, user_prompt, temperature=temperature)
-        total_tokens += (len(sys_prompt.split()) + len(user_prompt.split()) + len(reply.split())) * 2
+        u = backend.last_usage
+        if u["total_tokens"] > 0:
+            prompt_toks += u["prompt_tokens"]
+            comp_toks += u["completion_tokens"]
+        else:
+            prompt_toks += len(sys_prompt.split()) + len(user_prompt.split())
+            comp_toks += len(reply.split())
 
         handles = _HANDLE_RE.findall(reply)
         act_match = _ACT_RE.search(reply)
@@ -95,35 +107,75 @@ def run_live_episode(
     vf = evaluate_phi_fresh(mtl_trace, mtl_params)
     vp = evaluate_phi_proact(mtl_trace, mtl_params)
     task_succ = sum(1 for p in trace.predicates if trace.evaluate_predicate(p)) / max(len(trace.predicates), 1)
-    return compute_episode_metrics(trace.trace_id, vf, vp, task_succ, total_tokens)
+    ep = compute_episode_metrics(trace.trace_id, vf, vp, task_succ, prompt_toks + comp_toks)
+    return ep, prompt_toks, comp_toks
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run ProActTrace with a live OpenAI-compatible LLM API.")
-    parser.add_argument("--model", type=str, required=True, help="Model ID on the target OpenAI-compatible API.")
-    parser.add_argument("--api-base", type=str, default=os.environ.get("OPENAI_API_BASE", "https://api.groq.com/openai/v1"))
-    parser.add_argument("--num-traces", type=int, default=4)
-    parser.add_argument("--output", type=str, default="results/live_llm_benchmark.json")
+    parser = argparse.ArgumentParser(
+        description="Run ProActTrace live evaluation on Alibaba Cloud Bailian DeepSeek (free quota first)."
+    )
+    parser.add_argument("--model", type=str, default=DEFAULT_FREE_FIRST_MODELS[0])
+    parser.add_argument("--api-base", type=str, default=os.environ.get("OPENAI_API_BASE", DEFAULT_BAILIAN_BASE))
+    parser.add_argument("--protocol", choices=["p1", "p2", "both"], default="p2")
+    parser.add_argument("--num-traces", type=int, default=6)
+    parser.add_argument("--max-tokens", type=int, default=950_000, help="Hard token cap to stay inside free quota.")
+    parser.add_argument("--output", type=str, default="results/live_bailian_deepseek.json")
     args = parser.parse_args()
 
     backend = OpenAICompatibleBackend(model_name=args.model, api_base=args.api_base)
-    raw = generate_synthetic_corpus(num_traces=max(10, args.num_traces * 3), seed=2026)
+    raw = generate_synthetic_corpus(num_traces=max(20, args.num_traces * 3), seed=2026)
     op = AnonymizationOperator(AnonymizationConfig(k=2, eps_struct=0.12, seed=2026))
     corpus = [op.apply(tr, seed=2026 + i).anon_trace for i, tr in enumerate(raw)]
-    test_traces = split_protocol_ii_disjoint(corpus, seed=2026).test_scored[: args.num_traces]
 
-    scaffold = ScaffoldConfig()
+    splits: Dict[str, List[Any]] = {}
+    if args.protocol in ("p1", "both"):
+        splits["protocol_i_scored"] = split_protocol_i_chrono_filtered(corpus).test_scored[: args.num_traces]
+    if args.protocol in ("p2", "both"):
+        splits["protocol_ii_disjoint"] = split_protocol_ii_disjoint(corpus, seed=2026).test_scored[: args.num_traces]
+
+    scaffold = ScaffoldConfig(sharing_regime="full_sharing", memory_mode="vector_rag", proactivity_level="balanced")
     mtl_params = MTLParameters()
-    eps = [run_live_episode(tr, backend, scaffold, mtl_params) for tr in test_traces]
+
+    t0 = time.time()
+    used_prompt = 0
+    used_comp = 0
+    results_by_split: Dict[str, Any] = {}
+
+    for sname, traces in splits.items():
+        eps = []
+        for idx, tr in enumerate(traces):
+            rem = max(0, args.max_tokens - (used_prompt + used_comp))
+            if rem == 0:
+                print(f"[Budget Cap] Reached max_tokens={args.max_tokens}; stopping cleanly.")
+                break
+            ep, pt, ct = run_live_episode(tr, backend, scaffold, mtl_params, token_budget_remaining=rem)
+            used_prompt += pt
+            used_comp += ct
+            eps.append(ep)
+            print(
+                f"  [{sname}] {idx+1}/{len(traces)} {tr.trace_id}: "
+                f"PR_fresh={ep.pass_fresh:.0f} PR_proact={ep.pass_proact:.0f} "
+                f"EffCov={100*ep.effective_coverage:.1f}% tokens={pt+ct}"
+            )
+        results_by_split[sname] = {k: round(v, 2) for k, v in aggregate_metrics(eps).items()}
+
     summary = {
+        "provider": "Alibaba Cloud Bailian (cn-beijing, pay-as-you-go free-first)",
         "model": args.model,
         "api_base": args.api_base,
-        "num_traces": len(test_traces),
-        "metrics": {k: round(v, 2) for k, v in aggregate_metrics(eps).items()},
+        "elapsed_s": round(time.time() - t0, 2),
+        "usage": {
+            "prompt_tokens": used_prompt,
+            "completion_tokens": used_comp,
+            "total_tokens": used_prompt + used_comp,
+        },
+        "results": results_by_split,
     }
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(f"[Saved] {out_path}")
     print(json.dumps(summary, indent=2))
 
 

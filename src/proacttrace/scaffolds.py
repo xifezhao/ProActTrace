@@ -177,16 +177,30 @@ def retrieve_memory_items(
 
 
 class OpenAICompatibleBackend:
-    """Optional live LLM API adapter (OpenAI-compatible /v1/chat/completions)."""
+    """Live LLM API adapter (OpenAI-compatible /v1/chat/completions, e.g., Aliyun Bailian)."""
 
-    def __init__(self, model_name: str, api_base: Optional[str] = None, api_key: Optional[str] = None) -> None:
+    def __init__(
+        self,
+        model_name: str = "deepseek-v4.1-flash-1017",
+        api_base: Optional[str] = None,
+        api_key: Optional[str] = None,
+    ) -> None:
         self.model_name = model_name
-        self.api_base = api_base or os.environ.get("OPENAI_API_BASE", "https://api.openai.com/v1")
-        self.api_key = api_key or os.environ.get("OPENAI_API_KEY", "")
+        self.api_base = api_base or os.environ.get(
+            "OPENAI_API_BASE",
+            "https://llm-61ceg78x4fmizqts.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+        )
+        self.api_key = (
+            api_key
+            or os.environ.get("DASHSCOPE_API_KEY")
+            or os.environ.get("OPENAI_API_KEY")
+            or ""
+        )
+        self.last_usage: Dict[str, int] = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
 
     def complete(self, system_prompt: str, user_prompt: str, temperature: float = 0.2) -> str:
         if not self.api_key:
-            raise RuntimeError("OPENAI_API_KEY is required for live API execution.")
+            raise RuntimeError("DASHSCOPE_API_KEY or OPENAI_API_KEY is required for live API execution.")
         req_body = json.dumps(
             {
                 "model": self.model_name,
@@ -205,8 +219,14 @@ class OpenAICompatibleBackend:
                 "Authorization": f"Bearer {self.api_key}",
             },
         )
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=90) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
+        usage = payload.get("usage", {})
+        self.last_usage = {
+            "prompt_tokens": int(usage.get("prompt_tokens", 0)),
+            "completion_tokens": int(usage.get("completion_tokens", 0)),
+            "total_tokens": int(usage.get("total_tokens", 0)),
+        }
         return payload["choices"][0]["message"]["content"]
 
 
